@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#275939"><title>Твой новогодний скин — МозАИКа</title>
+<style>
+:root{--red:#AE0000;--green:#275939;--beige:#ECDEAB;--light:#f8f4e8;--ink:#171713}
+*{box-sizing:border-box}body{margin:0;background:var(--beige);color:var(--ink);font-family:Arial,Helvetica,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.wrap{width:min(100%,760px)}.top{text-align:center;margin-bottom:22px}.eyebrow{font-size:11px;letter-spacing:.22em;font-weight:800;color:var(--green)}h1{font-size:clamp(30px,6vw,54px);line-height:.95;margin:10px 0;color:var(--red);font-weight:900;letter-spacing:-.05em}.intro{font-size:14px;color:#42513d;margin:12px auto 0;max-width:470px;line-height:1.5}
+.panel{background:var(--light);border:2px solid var(--green);border-radius:18px;padding:clamp(16px,4vw,28px);box-shadow:8px 8px 0 var(--green)}.controls{display:grid;grid-template-columns:1.2fr .8fr .9fr auto;gap:10px;align-items:end;margin-bottom:20px}.field{flex:1}.field select{width:100%;height:46px;border:1.5px solid var(--green);border-radius:9px;padding:0 10px;background:white;font-size:16px;outline:none}.field select:focus{box-shadow:0 0 0 3px #27593922}.field label{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--green);margin:0 0 7px}.field input{width:100%;height:46px;border:1.5px solid var(--green);border-radius:9px;padding:0 13px;background:white;font-size:16px;outline:none}.field input:focus{box-shadow:0 0 0 3px #27593922}
+button{border:0;border-radius:9px;min-height:46px;padding:0 18px;font-size:13px;font-weight:800;cursor:pointer;transition:transform .12s,filter .12s}button:hover{filter:brightness(1.06);transform:translateY(-1px)}button:active{transform:translateY(1px)}.primary{background:var(--red);color:white}.secondary{background:var(--green);color:white}.ghost{background:transparent;color:var(--green);border:1.5px solid var(--green)}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.actions button{flex:1}
+.card{background:var(--beige);border:2px solid var(--red);border-radius:13px;overflow:hidden;position:relative}.card-head{background:var(--green);color:var(--beige);text-align:center;padding:18px 15px 15px;position:relative}.brand{font-weight:900;font-size:clamp(27px,6vw,40px);letter-spacing:.09em}.subbrand{font-size:10px;letter-spacing:.22em;margin-top:5px}.snow{position:absolute;font-size:19px;opacity:.7}.s1{left:16px;top:15px}.s2{right:16px;top:15px}.card-body{padding:clamp(17px,4vw,27px);}.player{text-align:center;color:var(--green);font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;min-height:17px;margin-bottom:5px}.birthdate{text-align:center;color:#52624c;font-size:10px;font-weight:700;letter-spacing:.12em;margin-bottom:13px}.result-title{text-align:center;color:var(--red);font-weight:900;font-size:clamp(18px,4vw,25px);letter-spacing:.04em;margin:0 0 17px}.trait{background:var(--light);border-left:5px solid var(--red);padding:12px 14px;margin:10px 0;border-radius:0 8px 8px 0}.trait:nth-of-type(2){border-left-color:var(--green)}.trait:nth-of-type(3){border-left-color:#9b7730}.trait-label{font-size:9px;letter-spacing:.16em;font-weight:900;color:var(--green);margin-bottom:6px}.trait-text{font-size:clamp(15px,3vw,19px);font-weight:800;line-height:1.2;color:var(--ink)}.motto{text-align:center;color:var(--red);font-weight:900;font-size:clamp(17px,3vw,22px);letter-spacing:.08em;margin:20px 0 7px}.card-foot{text-align:center;color:var(--green);font-size:9px;letter-spacing:.16em;font-weight:800;padding:0 10px 17px}.hidden{display:none!important}.hint{text-align:center;font-size:11px;color:#52624c;margin:15px 0 0;line-height:1.5}.status{font-size:12px;color:var(--green);font-weight:700;min-height:16px;margin-top:10px;text-align:center}
+@media(max-width:650px){body{padding:16px}.controls{grid-template-columns:1fr 1fr}.controls .field:first-child{grid-column:1/-1}.controls .primary{grid-column:1/-1;width:100%;margin-top:2px}.actions button{flex-basis:100%}.panel{box-shadow:5px 5px 0 var(--green)}}
+@media print{body{background:white;padding:0}.top,.controls,.actions,.hint,.status{display:none!important}.panel{border:0;box-shadow:none;padding:0}.card{width:100%;}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="eyebrow">НОВОГОДНЕЕ ИНТЕЛЛЕКТУАЛЬНОЕ МНОГОБОРЬЕ</div><h1>ТВОЙ НОВОГОДНИЙ СКИН</h1><p class="intro">Введи день и месяц рождения — они определят твои три характеристики. У каждого знатока свой новогодний скин!</p></header>
+<section class="panel">
+<div class="controls">
+<div class="field"><label for="player">ТВОЁ ИМЯ</label><input id="player" maxlength="32" placeholder="Например, Саша" autocomplete="given-name"></div>
+<div class="field"><label for="birthDay">ДЕНЬ РОЖДЕНИЯ</label><select id="birthDay"><option value="" selected disabled>Число</option></select></div>
+<div class="field"><label for="birthMonth">МЕСЯЦ РОЖДЕНИЯ</label><select id="birthMonth"><option value="" selected disabled>Месяц</option><option value="1">Январь</option><option value="2">Февраль</option><option value="3">Март</option><option value="4">Апрель</option><option value="5">Май</option><option value="6">Июнь</option><option value="7">Июль</option><option value="8">Август</option><option value="9">Сентябрь</option><option value="10">Октябрь</option><option value="11">Ноябрь</option><option value="12">Декабрь</option></select></div>
+<button class="primary" id="generate">СОБРАТЬ МОЙ СКИН ✦</button></div>
+<article class="card hidden" id="result" aria-live="polite">
+<div class="card-head"><span class="snow s1">✳</span><div class="brand">МОЗАИКА</div><div class="subbrand">ТВОЙ НОВОГОДНИЙ СКИН</div><span class="snow s2">✳</span></div>
+<div class="card-body"><div class="player" id="playerName"></div><div class="birthdate" id="birthDateLabel"></div><h2 class="result-title">ТВОЙ АРХЕТИП ЗНАТОКА</h2>
+<div class="trait"><div class="trait-label">01 / ТВОЯ СУПЕРСПОСОБНОСТЬ</div><div class="trait-text" id="trait1"></div></div>
+<div class="trait"><div class="trait-label">02 / ТВОЁ СОСТОЯНИЕ ВО ВРЕМЯ ИГРЫ</div><div class="trait-text" id="trait2"></div></div>
+<div class="trait"><div class="trait-label">03 / ТВОЁ НОВОГОДНЕЕ НАСТРОЕНИЕ</div><div class="trait-text" id="trait3"></div></div>
+<div class="motto">ВСЁ СЛОЖИТСЯ!</div></div><div class="card-foot">МОЗАИКА · НОВЫЙ ГОД · 2026</div>
+</article>
+<div class="actions hidden" id="actions"><button class="secondary" id="download">СКАЧАТЬ КАРТОЧКУ PNG ↓</button><button class="ghost" id="again">ПОВТОРИТЬ ПО ДАТЕ ↻</button></div><div class="status" id="status"></div>
+<p class="hint">Твой день и месяц рождения задают уникальную комбинацию из трёх характеристик. Год рождения не нужен. Скачай карточку и покажи команде!</p>
+</section></main>
+<script>
+const abilities = [
+"Придумывает правильный ответ, но на 61 секунде",
+"Генератор исключительно неправильных версий",
+"Хранитель бесполезных, но впечатляющих фактов",
+"Мастер убедительного блефа",
+"Специалист по ответам, которые почти подошли",
+"Главный по версии «а вдруг»",
+"Человек, который знает ответ, но не успел сказать",
+"Профессиональный исправитель правильных ответов на неправильные",
+"Переводчик вопросов на непонятный язык",
+"Эксперт по уверенным догадкам",
+"Искатель подвоха даже в вопросе “как называется команда?”",
+"Коллекционер раздаток",
+"Главный специалист по внезапным озарениям",
+"Человек-гугл без доступа к интернету",
+"Хранитель командного «я же говорил»",
+"Мастер ответа с очень красивым объяснением",
+"Официальный представитель версии «это точно не оно»",
+"Знаток всего, кроме темы текущего раунда",
+"Детектор знакомых фамилий",
+"Первая версия всегда неприличная",
+"Человек, который всегда предлагает запасной вариант",
+"Главный по историческим параллелям",
+"Специалист по чтению мыслей ведущего",
+"Архивариус случайных школьных знаний",
+"Эксперт по ответам из параллельной вселенной",
+"Любитель досрочных ответов",
+"Хранитель последней надежды на бланке",
+"Человек, который слышит в вопросе совсем другое",
+"Главный по версии, которую никто не рассматривал",
+"Любитель блицев",
+"Мастер эффектного, но ошибочного аргумента",
+"Специалист по запоздалому «СТОП, Я ЗНАЮ!»",
+"Главный по логике, понятной только ему",
+"Человек, который угадывает автора, но не произведение",
+"Эксперт по уверенным кивкам",
+"Собиратель фактов из случайных разговоров",
+"Главный по фразе «у меня была такая мысль»",
+"Хранитель вопросов, на которые никто не ответил",
+"Специалист по красивому произношению незнакомых слов",
+"Человек, который знает, где искать ответ, но не сам ответ"
+];
+const states = [
+"Засыпающий на последнем раунде",
+"Паникующий при любом упоминании дат",
+"Уверенный в себе до объявления результатов",
+"Морально отсутствующий с первого вопроса",
+"Воскресающий после перерыва на чай",
+"Испытывающий экзистенциальный кризис над бланком",
+"Входящий в азарт после каждого неверного ответа",
+"Ждущий, когда остальные наконец закончат думать",
+"Считающий баллы раньше ведущего",
+"Уже мысленно отмечающий победу",
+"Просыпающийся исключительно на музыкальных вопросах",
+"Смотрящий в одну точку с видом стратега",
+"Слишком спокойный для происходящего",
+"Нервно проверяющий, точно ли подписан бланк",
+"Уверенный, что перерыв был пять минут назад",
+"Уставший, но не готовый уходить",
+"Переходящий на шёпот при сложных вопросах",
+"Смеющийся в самый неподходящий момент",
+"Собирающийся с мыслями с прошлого раунда",
+"Придумавший ответ уже в гардеробе",
+"Драматично вздыхающий после каждого вопроса",
+"Сохраняющий олимпийское спокойствие до апелляции",
+"Включающийся только на последней секунде",
+"Постоянно спрашивающий, какой сейчас счёт",
+"Живущий в режиме «ещё один вопрос и домой»",
+"Пытающийся вспомнить, ел ли сегодня",
+"Критик чужих версий",
+"Вдохновлённый первой победой и слегка самоуверенный",
+"Уже мысленно пишущий обратную связь",
+"Тихо надеющийся на лёгкий вопрос",
+"Считающий, что всё идёт по плану. Какому – неизвестно",
+"Переходящий от гения к растерянности за секунду",
+"Сосредоточенный до первого упоминания еды",
+"Уставший настолько, что согласен со всеми",
+"Внезапно обретающий второе дыхание",
+"Погружённый в глубокие размышления о смысле игры",
+"Не теряющий надежды даже после десяти невзятий",
+"Эмоционально проживающий каждый вопрос",
+"Уже выбирающий, что съесть после турнира",
+"Сохраняющий интригу до самого последнего вопроса"
+];
+const curses = [
+"Съевший весь оливье до полуночи",
+"Вместо “Ура!” кричи “Ууу!”",
+"Вместо мешка с подарками пакет с вопросами",
+"Загадавший 100 желаний",
+"Взял минуту в кредит у уходящего года",
+"Написавший Деду Морозу апелляцию",
+"Пишет поздравления в командный чат",
+"Досрочно съевший селедку под шубой",
+"Устроил суперблиц из салатов",
+"Спрятавший мандарины от всей команды",
+"Случайно отправивший список желаний в общий чат",
+"Попросил под елку хрустальную сову",
+"В бабочке на празднике",
+"После 12 ушел на перерыв",
+"Съевший конфеты из подарка по дороге домой",
+"Вместо тоста задал вопрос всем за столом",
+"Встретивший Новый год с недописанным бланком",
+"Поставивший ёлку, но забывший её украсить",
+"Вместо Деда Мороза написал письмо Друзю",
+"Ищет где бы поиграть в “Что? Где? Когда?” в новогоднюю ночь",
+"Украсивший мандаринами вообще всё",
+"Забывший, где спрятал подарки от самого себя",
+"Упаковывает подарки в стиле черного ящика",
+"Принявший хлопушку за сигнал к началу раунда",
+"Уронивший мишуру в праздничный салат",
+"Не успевший загадать желание до курантов",
+"Объявленный ответственным за закупку мандаринов",
+"Минуту размышляет, что хочет в подарок",
+"Получивший в подарок ещё один блокнот",
+"Вместо пожеланий задает вопросы друзьям и семье",
+"Случайно украсивший ёлку бланками ответов",
+"Использует вместо гирлянды лампы для брейн-ринга",
+"Забывший выключить гирлянду до февраля",
+"В носках с оленями",
+"Назначенный главным дегустатором праздничного стола",
+"Вместо бумажки с желанием сжег и съел бланк",
+"Съевший украшение с торта, пока никто не видел",
+"Сочиняет вопрос про Новый год",
+"Оставшийся без мандарина в самый важный момент",
+"Уверенный, что Дед Мороз должен принести +1 балл"
+];
+let current = null;
+const daySelect=document.getElementById('birthDay');
+for(let d=1;d<=31;d++){const opt=document.createElement('option');opt.value=String(d);opt.textContent=String(d);daySelect.appendChild(opt);}
+function stableIndex(day,month,salt,length){
+ // Детерминированный хеш: одинаковые день и месяц всегда дают одинаковый скин.
+ const input=`${day}.${month}.mozaika.${salt}`;let hash=2166136261;
+ for(let i=0;i<input.length;i++){hash^=input.charCodeAt(i);hash=Math.imul(hash,16777619);}
+ return (hash>>>0)%length;
+}
+function generate(){
+ const day=Number(daySelect.value),month=Number(document.getElementById('birthMonth').value);
+ if(!day||!month){document.getElementById('status').textContent='Сначала укажи день и месяц рождения.';return;}
+ const daysInMonth=[31,29,31,30,31,30,31,31,30,31,30,31][month-1];
+ if(day>daysInMonth){document.getElementById('status').textContent='В этом месяце столько дней нет — проверь дату.';return;}
+ current=[abilities[stableIndex(day,month,'superpower',abilities.length)],states[stableIndex(day,month,'game-state',states.length)],curses[stableIndex(day,month,'new-year-curse',curses.length)]];
+ document.getElementById('playerName').textContent=(document.getElementById('player').value.trim()||'ТВОЙ НОВОГОДНИЙ СКИН').toLocaleUpperCase('ru-RU');
+ document.getElementById('birthDateLabel').textContent=`ДЕНЬ РОЖДЕНИЯ: ${String(day).padStart(2,'0')}.${String(month).padStart(2,'0')}`;
+ ['trait1','trait2','trait3'].forEach((id,i)=>document.getElementById(id).textContent=current[i]);
+ document.getElementById('result').classList.remove('hidden');document.getElementById('actions').classList.remove('hidden');document.getElementById('status').textContent='Твой скин готов! День и месяц рождения определили все три характеристики.';
+}
+document.getElementById('generate').addEventListener('click',generate);document.getElementById('again').addEventListener('click',generate);
+document.getElementById('player').addEventListener('keydown',e=>{if(e.key==='Enter')generate()});
+document.getElementById('birthDay').addEventListener('keydown',e=>{if(e.key==='Enter')generate()});
+document.getElementById('birthMonth').addEventListener('keydown',e=>{if(e.key==='Enter')generate()});
+function rounded(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
+function wrapText(ctx,text,x,y,maxWidth,lineHeight){let words=text.split(' '),line='',lines=[];for(let n=0;n<words.length;n++){let test=line+words[n]+' ';if(ctx.measureText(test).width>maxWidth&&n>0){lines.push(line.trim());line=words[n]+' '}else line=test}lines.push(line.trim());lines.forEach((l,i)=>ctx.fillText(l,x,y+i*lineHeight));return lines.length}
+function downloadCard(){if(!current)return;const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ x.fillStyle='#ECDEAB';x.fillRect(0,0,W,H);x.strokeStyle='#AE0000';x.lineWidth=12;x.strokeRect(28,28,W-56,H-56);
+ x.fillStyle='#275939';x.fillRect(40,40,W-80,230);
+ x.fillStyle='#ECDEAB';x.textAlign='center';x.font='900 100px Arial';x.fillText('МОЗАИКА',W/2,158);x.font='bold 27px Arial';x.fillText('ТВОЙ НОВОГОДНИЙ СКИН',W/2,220);
+ x.fillStyle='#275939';x.font='bold 30px Arial';let name=(document.getElementById('player').value.trim()||'ТВОЙ НОВОГОДНИЙ СКИН').toLocaleUpperCase('ru-RU');x.fillText(name.slice(0,34),W/2,340);
+ const bd=`ДЕНЬ РОЖДЕНИЯ: ${String(Number(daySelect.value)).padStart(2,'0')}.${String(Number(document.getElementById('birthMonth').value)).padStart(2,'0')}`;x.fillStyle='#52624c';x.font='bold 20px Arial';x.fillText(bd,W/2,378);
+ x.fillStyle='#AE0000';x.font='900 42px Arial';x.fillText('ТВОЙ АРХЕТИП ЗНАТОКА',W/2,420);
+ const labels=['01 / ТВОЯ СУПЕРСПОСОБНОСТЬ','02 / ТВОЁ СОСТОЯНИЕ ВО ВРЕМЯ ИГРЫ','03 / ТВОЁ НОВОГОДНЕЕ НАСТРОЕНИЕ'];let y=475;
+ current.forEach((t,i)=>{x.fillStyle='#F8F4E8';rounded(x,85,y,W-170,205,20);x.fillStyle=['#AE0000','#275939','#9B7730'][i];x.fillRect(85,y,13,205);x.textAlign='left';x.fillStyle='#275939';x.font='bold 22px Arial';x.fillText(labels[i],125,y+52);x.fillStyle='#171713';x.font='bold 37px Arial';let lines=wrapText(x,t,125,y+112,W-250,47);y+=225;});
+ x.textAlign='center';x.fillStyle='#AE0000';x.font='900 48px Arial';x.fillText('ВСЁ СЛОЖИТСЯ!',W/2,1190);x.fillStyle='#275939';x.font='bold 20px Arial';x.fillText('МОЗАИКА · НОВЫЙ ГОД · 2026',W/2,1250);
+ const a=document.createElement('a');a.download='mozaika-skin.png';a.href=c.toDataURL('image/png');a.click();document.getElementById('status').textContent='Карточка скачана!';}
+document.getElementById('download').addEventListener('click',downloadCard);
+</script></body></html>
